@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "PC Part Finder",
+  "version": "1.2.2",
+  "description": "Find any PC part across 50 sites, recruit the sellers behind it, and turn their listings into ready-to-post listings.",
+  "permissions": [
+    "tabs",
+    "scripting",
+    "storage",
+    "contextMenus",
+    "downloads"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "PC Part Finder"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "omnibox": {
+    "keyword": "parts"
+  }
+}

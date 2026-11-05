@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recruit Pipeline | PC Part Finder</title>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="pipeline.css">
+</head>
+<body>
+<header class="top slim">
+  <div class="brand"><span class="logo">P</span><div><b>PC</b> Part Finder<small>Recruit pipeline: sellers worth bringing on</small></div></div>
+  <nav class="nav">
+    <a class="ghost small navlink" href="app.html">Search parts</a>
+    <a class="ghost small navlink on" href="pipeline.html">Recruit pipeline</a>
+  </nav>
+</header>
+
+<section class="bar">
+  <form id="addForm" class="addForm">
+    <input id="addUrl" class="mini" placeholder="Paste any listing URL (eBay, Facebook, OfferUp, Reddit...) to add its seller" required>
+    <button class="ghost small" type="submit">Add seller</button>
+  </form>
+  <span class="spacer"></span>
+  <button id="enrichBtn" class="ghost small">Look up pending sellers</button>
+  <button id="tplBtn" class="ghost small">Message templates</button>
+  <button id="csvBtn" class="ghost small">Export CSV</button>
+</section>
+
+<section id="kpis" class="kpis"></section>
+<section class="funnelWrap"><div id="funnel" class="funnel"></div></section>
+
+<section class="pane on" id="leadsPane">
+  <div class="filters">
+    <div class="fgroup" id="fStage"></div>
+    <div class="fgroup" id="fTier"></div>
+    <div class="fgroup" id="fPlat"></div>
+    <input id="fText" class="mini" placeholder="Filter" style="width:150px">
+    <label class="small"><input type="checkbox" id="fDue"> Follow up due</label>
+  </div>
+  <div id="leads"></div>
+  <div id="emptyLeads" class="empty" hidden>
+    <h2>No sellers yet</h2>
+    <p>Run a search in Part Finder and click <b>+ Recruit</b> on any listing, or paste a listing URL above. Each seller gets looked up automatically: who they are, their reputation, and how much PC inventory they list. Sellers with lots of PC gear rank as Hot.</p>
+  </div>
+</section>
+
+<dialog id="tplDlg">
+  <form method="dialog">
+    <h3>Message templates</h3>
+    <p class="note">Use {first}, {name}, {item}, {price}, {platform}, {items} (like "8 PC items") and {count}. Messages are copied for you to send yourself; nothing is sent automatically.</p>
+    <div id="tplBody"></div>
+    <div class="dlgBtns">
+      <button type="button" id="tplReset" class="ghost small">Reset to defaults</button>
+      <span class="spacer"></span>
+      <button value="ok">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" hidden></div>
+<script src="item.js"></script>
+<script src="lib.js"></script>
+<script src="pipeline.js"></script>
+</body>
+</html>

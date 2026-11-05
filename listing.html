@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Listing Kit | PC Part Finder</title>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="pipeline.css">
+<link rel="stylesheet" href="listing.css">
+</head>
+<body>
+<header class="top slim">
+  <div class="brand"><span class="logo">P</span><div><b>PC</b> Part Finder<small>Listing kit: any listing, ready to post on Jawa</small></div></div>
+  <nav class="nav">
+    <a class="ghost small navlink" href="app.html">Search parts</a>
+    <a class="ghost small navlink" href="pipeline.html">Recruit pipeline</a>
+  </nav>
+</header>
+
+<section class="bar">
+  <form id="urlForm" class="addForm">
+    <input id="srcUrl" class="mini" placeholder="Paste a listing URL from eBay, Facebook, OfferUp, Mercari, Reddit, Craigslist..." required>
+    <button class="ghost small" type="submit">Build kit</button>
+  </form>
+</section>
+
+<section id="loading" class="empty" hidden><h2>Reading the listing...</h2><p id="loadStep">Opening the page in the background.</p></section>
+<section id="err" class="empty" hidden></section>
+
+<main id="kit" class="kit" hidden>
+  <section class="kcol">
+    <div class="card">
+      <div class="cardHead"><h3>Title</h3><button class="ghost small" data-copy="title">Copy</button></div>
+      <input id="kTitle" class="field" maxlength="120">
+      <div class="note" id="titleNote"></div>
+    </div>
+    <div class="card">
+      <div class="cardHead"><h3>Product details</h3></div>
+      <div class="grid2">
+        <label>Category<select id="kCat" class="field"></select></label>
+        <label>Condition<select id="kCond" class="field"></select></label>
+      </div>
+      <p class="note">On Jawa, pick the product from the parts database and the specs fill in automatically. Use these to find the right match.</p>
+      <div id="specs" class="specs"></div>
+    </div>
+    <div class="card">
+      <div class="cardHead"><h3>Description</h3><button class="ghost small" data-copy="desc">Copy</button></div>
+      <textarea id="kDesc" class="field" rows="14"></textarea>
+    </div>
+  </section>
+
+  <section class="kcol">
+    <div class="card">
+      <div class="cardHead"><h3>Price</h3></div>
+      <div class="priceRow">
+        <label>List price on Jawa<div class="money"><span>$</span><input id="kPrice" type="number" min="0" step="1"></div></label>
+        <div class="payout"><div class="n" id="payout"></div><div class="l">seller payout after Jawa's 12% fees</div></div>
+      </div>
+      <div id="priceCtx" class="priceCtx"></div>
+    </div>
+    <div class="card">
+      <div class="cardHead"><h3>Photos <span class="note" id="photoCount"></span></h3><button class="ghost small" id="dlPhotos">Download all</button></div>
+      <div id="photos" class="photos"></div>
+      <p class="note">Jawa asks for clear photos of the actual item. Download these, then upload them on the listing page.</p>
+    </div>
+    <div class="card source">
+      <div class="cardHead"><h3>Source listing</h3></div>
+      <div id="source"></div>
+    </div>
+    <div class="card cta">
+      <button class="btnMain big" id="copyAll">Copy full listing</button>
+      <a class="ghost big" id="openJawa" href="https://www.jawa.gg/sell/new" target="_blank" rel="noopener">Open Jawa "List an item"</a>
+      <button class="ghost big" id="addLead">Add this seller to pipeline</button>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast" hidden></div>
+<script src="item.js"></script>
+<script src="lib.js"></script>
+<script src="listing.js"></script>
+</body>
+</html>

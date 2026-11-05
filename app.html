@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PC Part Finder</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">P</span><div><b>PC</b> Part Finder<small>One search, 50 sites</small></div></div>
+  <form id="searchForm" class="search" autocomplete="off">
+    <input id="q" placeholder="Search a part or build, e.g. RTX 4070 Super, 7800X3D, RTX 4080 gaming PC" required>
+    <button id="goBtn" type="submit">Search all sites</button>
+    <button id="stopBtn" type="button" class="ghost" hidden>Stop</button>
+  </form>
+  <div class="examples" id="examples"></div>
+</header>
+
+<section class="bar">
+  <button id="sitesBtn" class="ghost small">Sites: <b id="siteCount">50</b></button>
+  <label class="small">Craigslist city
+    <input id="clCity" class="mini" value="losangeles" title="Craigslist subdomain, e.g. losangeles, orangecounty, sfbay, newyork">
+  </label>
+  <label class="small">Speed
+    <select id="concurrency" class="mini">
+      <option value="3">Gentle (3 at a time)</option>
+      <option value="5" selected>Normal (5 at a time)</option>
+      <option value="8">Fast (8 at a time)</option>
+    </select>
+  </label>
+  <span class="spacer"></span>
+  <a class="ghost small navlink" href="pipeline.html" id="pipeLink">Recruit pipeline <b id="pipeCount"></b></a>
+  <button id="historyBtn" class="ghost small">History</button>
+  <button id="csvBtn" class="ghost small" disabled>Export CSV</button>
+  <button id="copyBtn" class="ghost small" disabled>Copy summary</button>
+</section>
+
+<section id="progressWrap" class="progress" hidden>
+  <div class="ptrack"><i id="pfill"></i></div>
+  <span id="ptext"></span>
+</section>
+
+<section id="empty" class="empty">
+  <h2>Find inventory for any part across the internet</h2>
+  <p>Type a part above. Part Finder opens each site's search in a helper window, reads the listings like you would, and pulls everything into one ranked view with a market price, Jawa's current supply, and the best deals.</p>
+  <ul class="how">
+    <li><b>Local and peer to peer</b> Facebook Marketplace, OfferUp, Craigslist, Nextdoor, r/hardwareswap</li>
+    <li><b>Used and refurb</b> eBay, Mercari, Swappa, Back Market, Amazon Renewed and more</li>
+    <li><b>Retail</b> Amazon, Newegg, Best Buy, Micro Center, Walmart, B&amp;H and 10 more</li>
+    <li><b>Outlet and liquidation</b> open box, ShopGoodwill, GovDeals, Liquidation.com</li>
+    <li><b>Price checks</b> eBay sold listings and Jawa.gg itself</li>
+  </ul>
+  <p class="tip">Tip: sign in to Facebook, Nextdoor and OfferUp in this Chrome profile once. Results come from your own browser session.</p>
+</section>
+
+<section id="statusWrap" hidden>
+  <div id="statusGrid" class="statusGrid"></div>
+</section>
+
+<section id="kpis" class="kpis" hidden></section>
+
+<section id="resultsWrap" hidden>
+  <nav class="tabs">
+    <button class="tab on" data-pane="listings">Listings</button>
+    <button class="tab" data-pane="bysite">By site</button>
+  </nav>
+  <div class="pane on" id="listings">
+    <div class="filters">
+      <div class="fgroup" id="fType"></div>
+      <div class="fgroup" id="fCond"></div>
+      <div class="fgroup" id="fGroup"></div>
+      <label class="small"><input type="checkbox" id="fHideRisk" checked> Hide for parts / risky</label>
+      <label class="small"><input type="checkbox" id="fHideOdd" checked> Hide accessories and odd prices</label>
+      <label class="small">Max $ <input id="fMax" type="number" class="mini" style="width:80px"></label>
+      <input id="fText" class="mini" placeholder="Filter text" style="width:150px">
+    </div>
+    <div class="tableWrap">
+      <table>
+        <thead><tr>
+          <th data-sort="score">Deal</th>
+          <th>Listing</th>
+          <th data-sort="site">Site</th>
+          <th data-sort="total" class="num">Total</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="note" id="rowNote"></p>
+  </div>
+  <div class="pane" id="bysite"><div id="bySiteBody"></div></div>
+</section>
+
+<dialog id="sitesDlg">
+  <form method="dialog">
+    <h3>Sites to search</h3>
+    <p class="note">Turn groups or single sites on and off. Saved for next time.</p>
+    <div id="sitePicker"></div>
+    <div class="dlgBtns">
+      <button type="button" id="allSites" class="ghost small">All</button>
+      <button type="button" id="noSites" class="ghost small">None</button>
+      <span class="spacer"></span>
+      <button value="ok">Done</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="histDlg">
+  <form method="dialog">
+    <h3>Recent searches</h3>
+    <div id="histBody"></div>
+    <div class="dlgBtns"><span class="spacer"></span><button value="ok">Close</button></div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="sites.js"></script>
+<script src="extract.js"></script>
+<script src="item.js"></script>
+<script src="lib.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
